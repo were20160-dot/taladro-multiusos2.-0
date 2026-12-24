@@ -76,10 +76,7 @@ public class ExampleJavaMod extends Mod {
                         }
                         if (b instanceof ConstructBlock.ConstructBuild) {
                             ConstructBlock.ConstructBuild cb = (ConstructBlock.ConstructBuild) b;
-                            cb.progress += 0.04f * Time.delta;
-                            if (cb.progress >= 1f) {
-                                cb.construct(UnitTypes.alpha.create(team), this, 1f, cb.lastConfig);
-                            }
+                            cb.construct(null, this, 0.05f * Time.delta, null);
                         }
                     });
                 }
