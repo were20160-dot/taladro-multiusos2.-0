@@ -13,6 +13,7 @@ import mindustry.mod.*;
 import mindustry.type.*;
 import mindustry.world.*;
 import mindustry.world.blocks.*;
+import mindustry.world.blocks.defense.turrets.*;
 import mindustry.world.blocks.production.*;
 
 import static mindustry.type.ItemStack.*;
@@ -57,14 +58,14 @@ public class ExampleJavaMod extends Mod {
                         shieldHealth = Math.min(maxShield, shieldHealth + 15f * Time.delta);
                     }
 
-                    // 2. Torreta automática (dispara rayos láser cada 10 ticks sin gastar munición)
+                    // 2. Torreta automática (dispara el rayo láser de la torreta Lancer sin gastar munición)
                     reloadTimer += Time.delta;
                     if (reloadTimer >= 10f) {
                         Teamc target = Units.bestTarget(team, x, y, 420f, e -> !e.dead(), b -> true, UnitSorts.closest);
                         if (target != null) {
                             reloadTimer = 0f;
                             float angle = angleTo(target);
-                            Bullets.lancerLaser.create(this, team, x, y, angle, 1f, 1f);
+                            ((PowerTurret) Blocks.lancer).shootType.create(this, team, x, y, angle);
                             Sounds.laser.at(x, y);
                         }
                     }
