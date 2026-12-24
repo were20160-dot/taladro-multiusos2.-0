@@ -66,7 +66,6 @@ public class ExampleJavaMod extends Mod {
                             reloadTimer = 0f;
                             float angle = angleTo(target);
                             ((PowerTurret) Blocks.lancer).shootType.create(this, team, x, y, angle);
-                            Sounds.laser.at(x, y);
                         }
                     }
 
